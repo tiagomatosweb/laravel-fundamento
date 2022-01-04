@@ -2,18 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Route::redirect('rota-a', 'rota-b', 301);
-// Route::permanentRedirect('rota-a', 'rota-b');
 
-Route::get('rota-a', function() {
-    // Lógica cabulosa
-    return redirect()->route('rotab');
+Route::view('/welcome', 'welcome', [
+    'title' => 'Hello World',
+]);
+Route::get('/', function () {
+    return view('welcome');
 });
-
-Route::get('rota-b', function() {
-    return 'ROTA B';
-})->name('rotab');
-
-Route::get('users', function() {
-    return 'Hello world!';
-})->name('users');
