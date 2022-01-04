@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function(\Illuminate\Http\Request $request) {
-    dd($request);
+Route::get('/user/{user}', function(\App\Models\User $user) {
+    dd($user);
 });
 
