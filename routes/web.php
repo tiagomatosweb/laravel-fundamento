@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $users = DB::table('users')
-        ->where('id', 2)
-        ->decrement('rate', 5);
+        ->where('email', 'liana80@example.org')
+        ->delete();
 
     dd($users);
 
