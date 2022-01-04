@@ -16,19 +16,27 @@
     <h1>Usuários</h1>
     {{ count($users) }} <br>
 
-    @foreach($users as $user)
-        {{ $loop->depth }}
-
-        {{ $user->id }} - {{ $user->name }} ({{ $user->email }}) <br>
-    @endforeach
-
-
-
-
-
-
-
-
-
+    @switch(count($users))
+        @case(1)
+            Eu tenho 1 usuário
+            @break
+        @case(5)
+            Eu tenho 5 usuários
+            @break
+        @case(10)
+            Eu tenho 10 usuários
+            @break
+        @default
+            Eu não tenho usuários
+    @endswitch
 </body>
 </html>
+
+
+
+
+
+
+
+
+
