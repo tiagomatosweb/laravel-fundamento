@@ -6,10 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $users = DB::table('users')
-        ->updateOrInsert(
-            ['name' => 'Jon Snow', 'email' => 'jon@snow.com'],
-            ['remember_token' => '123', 'password' => '1234']
-        );
+        ->where('id', 2)
+        ->decrement('rate', 5);
 
     dd($users);
 
