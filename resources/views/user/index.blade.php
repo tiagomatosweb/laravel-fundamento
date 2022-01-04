@@ -16,5 +16,6 @@
     <h1>Usuários</h1>
     <?php echo $user; ?> <br>
     <?php echo $user2; ?> <br>
+    <?php echo $userAdmin; ?> <br>
 </body>
 </html>
