@@ -8,15 +8,17 @@ class UserList extends Component
 {
     public $users;
     public $type;
+    public $cardClass;
     /**
      * Create a new component instance.
      *
      * @return void
      */
-    public function __construct($users = null, $type = 'lista')
+    public function __construct($users = null, $type = 'lista', $cardClass = 'success')
     {
         $this->users = $users;
         $this->type = $type;
+        $this->cardClass = $cardClass;
     }
 
     /**

@@ -7,6 +7,7 @@
 @section('content')
     <x-user.user-list
         :users="$users"
-        type="lista"
+        card-class="warning"
+        type="card"
     ></x-user.user-list>
 @endsection
