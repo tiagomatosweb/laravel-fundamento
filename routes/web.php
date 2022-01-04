@@ -6,24 +6,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     // $users = DB::table('users')
-    //     // ->orderBy('name', 'desc')
-    //     ->orderByDesc('name')
+    //     ->limit(2)
     //     ->get();
     // dd($users);
 
     // $users = DB::table('users')
-    //     ->inRandomOrder()
-    //     ->first();
-    // dd($users);
-
-    // $users = DB::table('users')
-    //     // ->latest()
-    //     ->oldest()
+    //     ->orderByDesc('name')
+    //     ->limit(2)
     //     ->get();
     // dd($users);
 
     $users = DB::table('users')
-        ->oldest('name')
+        ->offset(1)
+        ->limit(2)
         ->get();
     dd($users);
     return view('welcome');
