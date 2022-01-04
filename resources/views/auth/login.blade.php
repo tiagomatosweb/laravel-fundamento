@@ -23,6 +23,7 @@
                     id="floatingInput"
                     placeholder="name@example.com"
                     name="email"
+                    value="{{ old('email') }}"
                 >
                 <label for="floatingInput">Email address</label>
             </div>
