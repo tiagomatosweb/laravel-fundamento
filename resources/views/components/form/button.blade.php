@@ -21,7 +21,12 @@
     {{--        $attributes->whereStartsWith('user-')--}}
     {{--    }}--}}
 
-    <div class="{{ $attributes->whereStartsWith('text-color')->first() }}">
-        {{ $name }}
-    </div>
+    @if ($attributes->has('text-color'))
+        <div class="{{ $attributes->get('text-color') }}">
+            {{ $name }}
+        </div>
+    @else
+       {{ $name }}
+    @endif
+
 </button>

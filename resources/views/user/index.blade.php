@@ -9,7 +9,6 @@
         type="submit"
         user-permission="deletar"
         name="Salvar"
-        text-color="primary"
         :is-red="true"
     >
     </x-form.button>
