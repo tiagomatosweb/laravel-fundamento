@@ -5,5 +5,5 @@
 @section('title', 'Lista de usuários')
 
 @section('content')
-    <x-user></x-user>
+    <x-user.user-list></x-user.user-list>
 @endsection

@@ -1,10 +1,11 @@
 <?php
 
-namespace App\View\Components;
+namespace App\View\Components\User;
 
+use App\Models\User;
 use Illuminate\View\Component;
 
-class User extends Component
+class UserList extends Component
 {
     public $users;
     /**
@@ -14,7 +15,7 @@ class User extends Component
      */
     public function __construct()
     {
-        $this->users = \App\Models\User::all();
+        $this->users = User::all();
     }
 
     /**
@@ -24,6 +25,6 @@ class User extends Component
      */
     public function render()
     {
-        return view('components.user');
+        return view('components.user.user-list');
     }
 }
