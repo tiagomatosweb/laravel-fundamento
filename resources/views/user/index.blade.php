@@ -18,7 +18,7 @@
     ])
 
     @foreach($users as $user)
-        {{ $user->id }} - {{ $user->name }} ({{ $user->email }}) <br>
+        @include('user.user', ['user' => $user])
     @endforeach
 </body>
 </html>
