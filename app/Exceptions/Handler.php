@@ -34,17 +34,16 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
-        $this->reportable(function(InvalidOrderException $e) {
-            dd($e);
+        $this->renderable(function(InvalidOrderException $e) {
+            return response()->view('errors.invalid-order', [], 500);
         });
 
-        $this->reportable(function(InvalidProductException $e) {
-            dd($e);
+        $this->renderable(function(InvalidProductException $e) {
+            return response()->json(['error' => 'InvalidProductException']);
         });
 
         $this->reportable(function (Throwable $e) {
             //
-            dd('x');
         });
     }
 }
