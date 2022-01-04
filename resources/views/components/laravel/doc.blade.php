@@ -1,6 +1,6 @@
 
 
-<div class="p-6">
+<div {{ $attributes->class(['p-6']) }}>
     <div class="flex items-center">
         {{ $title }}
     </div>
