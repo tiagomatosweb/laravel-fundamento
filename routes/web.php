@@ -6,9 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $users = DB::table('users')
-        // ->whereColumn('created_at', 'updated_at')
-        // ->orWhereColumn('updated_at', '>', 'created_at')
-        ->whereColumn('updated_at', '>', 'created_at')
+        ->rightJoin('posts', 'users.id', '=', 'posts.user_id')
         ->get();
     dd($users);
 

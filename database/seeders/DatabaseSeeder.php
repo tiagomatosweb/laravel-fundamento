@@ -13,6 +13,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        \App\Models\User::factory(10)->create();
+        $users = \App\Models\User::factory(10)->create();
+
+        $users->each(function($user) {
+            \App\Models\Post::factory(10)->create(['user_id' => $user->id]);
+        });
     }
 }
