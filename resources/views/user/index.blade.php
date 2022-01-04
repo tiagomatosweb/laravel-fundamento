@@ -6,8 +6,10 @@
 
 @section('content')
     <x-form.button
+        type="submit"
+        user-permission="deletar"
         name="Salvar"
-        :is-red="false"
+        :is-red="true"
     >
     </x-form.button>
     <x-user.user-list
