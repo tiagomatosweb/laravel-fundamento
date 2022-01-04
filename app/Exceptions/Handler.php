@@ -13,7 +13,7 @@ class Handler extends ExceptionHandler
      * @var array
      */
     protected $dontReport = [
-        //
+        InvalidProductException::class,
     ];
 
     /**
@@ -44,6 +44,7 @@ class Handler extends ExceptionHandler
 
         $this->reportable(function (Throwable $e) {
             //
+            dd('x');
         });
     }
 }
