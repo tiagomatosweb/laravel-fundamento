@@ -4,18 +4,32 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('user/{user}', function(\Illuminate\Http\Request $request) {
     // dd($request);
-    // dd($request->input('token'));
-    // dd($request->input('curso', 'Laravel'));
-    // dd($request->input('product.versao'));
-    // dd($request->input());
+    // if ($request->has('token')) {
+    //     dd('token existe');
+    // }
 
-    // dd($request->query('product'));
-    // dd($request->query('curso', 'Laravel'));
-    // dd($request->query());
+    // if ($request->has(['token', 'curso'])) {
+    //     dd('token e curso existem');
+    // }
 
-    // dd($request->token);
-    // dd($request->only('token'));
-    // dd($request->except('product'));
+    // $request->whenHas('token', function ($input) {
+    //     dd('Faça alguma coisa', $input);
+    // });
+
+    // if ($request->hasAny(['token', 'curso'])) {
+    //     dd('Faça alguma coisa');
+    // }
+
+    // if ($request->filled('curso')) {
+    //     dd('Faça alguma coisa');
+    // }
+
+    // $request->whenFilled('curso', function ($input) {
+    //     dd('Faça alguma coisa');
+    // });
+    // if ($request->missing('token')) {
+    //     dd('Token está faltando');
+    // }
 })->name('user');
 
 
