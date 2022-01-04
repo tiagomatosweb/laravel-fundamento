@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    echo $day;
+    // abort(401);
+    // abort_if(false, 500);
+    abort_unless(true, 500);
+
     return view('welcome');
 });
