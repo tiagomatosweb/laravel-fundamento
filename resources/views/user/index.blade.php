@@ -14,8 +14,10 @@
 </head>
 <body>
     <h1>Usuários</h1>
-    <?php echo $user; ?> <br>
-    <?php echo $user2; ?> <br>
-    <?php echo $userAdmin; ?> <br>
+    <?php
+        foreach ($users as $user) {
+            echo $user->name . "(" . $user->email . ")" .  "<br>";
+        }
+    ?>
 </body>
 </html>
