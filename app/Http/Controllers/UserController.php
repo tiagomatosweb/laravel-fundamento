@@ -11,8 +11,9 @@ class UserController extends Controller
         dd('x');
     }
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        dd('show', $id);
+        dd($request->query('firstname'), $id);
+        // dd('show', $id);
     }
 }
