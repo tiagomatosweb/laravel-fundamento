@@ -4,13 +4,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', function () {
+Route::get('/', function (\Illuminate\Http\Request $request) {
+    $name = $request->name;
     $users = DB::table('users')
-        ->join('posts', function($join) {
-            $join->on('users.id', '=', 'posts.user_id')
-                ->where('posts.user_id', '>', 8);
+        ->when(!empty($name), function($query) use ($name) {
+            $query->where('name', 'LIKE', '%' . $name . '%');
         })
         ->get();
+
     dd($users);
 
     return view('welcome');
