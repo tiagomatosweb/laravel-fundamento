@@ -14,10 +14,11 @@
 </head>
 <body>
     <h1>Usuários</h1>
+    {{ dd($users) }}
     <?php
-        foreach ($users as $user) {
-            echo $user->name . "(" . $user->email . ")" .  "<br>";
-        }
+        // foreach ($users as $user) {
+        //     echo $user->name . "(" . $user->email . ")" .  "<br>";
+        // }
     ?>
 </body>
 </html>
