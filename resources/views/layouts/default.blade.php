@@ -10,6 +10,7 @@
         http-equiv="X-UA-Compatible"
         content="ie=edge"
     >
+    @stack('css')
     <title>@yield('title', 'Laravel App')</title>
 </head>
 <body>
@@ -24,5 +25,6 @@
     <br><br>
 
     @yield('content')
+    @stack('scripts')
 </body>
 </html>
