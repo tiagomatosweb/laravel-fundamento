@@ -7,17 +7,17 @@ use Illuminate\View\Component;
 class Button extends Component
 {
     public $name;
-    public $variant;
+    public $isRed;
 
     /**
      * Create a new component instance.
      *
      * @return void
      */
-    public function __construct(string $name, string $variant)
+    public function __construct(string $name, bool $isRed)
     {
         $this->name = $name;
-        $this->variant = $variant;
+        $this->isRed = $isRed;
     }
 
     /**

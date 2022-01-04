@@ -7,8 +7,7 @@
 @section('content')
     <x-form.button
         name="Salvar"
-        variant="success"
-        class="mb-5"
+        :is-red="false"
     >
     </x-form.button>
     <x-user.user-list
