@@ -16,9 +16,10 @@ class CheckToken
      */
     public function handle(Request $request, Closure $next)
     {
-        if ($request->input('token') !== 'abc') {
-            return redirect('/');
-        }
+        dd('checktoken');
+        // if ($request->input('token') !== 'abc') {
+        //     return redirect('/');
+        // }
 
         return $next($request);
     }

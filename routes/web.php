@@ -9,9 +9,9 @@ Route::get('/', function() {
 
 Route::get('admin', function() {
     dd('admin');
-})->middleware(['checkToken', 'userAgent']);
+})->middleware('myApp');
 
-Route::middleware(['userAgent', 'checkToken'])->group(function() {
+Route::middleware(['myApp'])->group(function() {
     Route::get('users', function() {
         dd('users');
     });
