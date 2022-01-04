@@ -13,7 +13,6 @@ class Handler extends ExceptionHandler
      * @var array
      */
     protected $dontReport = [
-        InvalidProductException::class,
     ];
 
     /**
@@ -34,14 +33,6 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
-        $this->renderable(function(InvalidOrderException $e) {
-            return response()->view('errors.invalid-order', [], 500);
-        });
-
-        $this->renderable(function(InvalidProductException $e) {
-            return response()->json(['error' => 'InvalidProductException']);
-        });
-
         $this->reportable(function (Throwable $e) {
             //
         });
