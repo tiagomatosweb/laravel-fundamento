@@ -7,7 +7,11 @@ Route::get('/', function() {
     return view('welcome');
 });
 
-Route::middleware('userAgent')->group(function() {
+Route::get('admin', function() {
+    dd('admin');
+})->middleware(['checkToken', 'userAgent']);
+
+Route::middleware(['userAgent', 'checkToken'])->group(function() {
     Route::get('users', function() {
         dd('users');
     });
