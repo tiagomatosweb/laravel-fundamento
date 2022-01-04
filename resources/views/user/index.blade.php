@@ -16,32 +16,32 @@
     <h1>Usuários</h1>
     {{ count($users) }} <br>
 
-    @if(count($users) === 1)
-        Eu tenho 1 usuário
-    @elseif(count($users) > 1)
-        Eu tenho vários usuários
-    @else
-        Eu não tenho usuários
-    @endif
+    @for($i = 0; $i <= count($users); $i++)
+        {{ $i }}
+    @endfor
 
     <br><br>
 
-    @unless(count($users))
-        Eu não tenho usuários
-    @endunless
+    @foreach($users as $user)
+        {{ $user->name }} ({{ $user->email }}) <br>
+    @endforeach
 
     <br><br>
 
-    @isset($users)
-        Variável users existe
-    @endisset
+    @forelse($users as $user)
+        {{ $user->name }} ({{ $user->email }}) <br>
+    @empty
+        Nenhum usuário encontrado
+    @endforelse
 
     <br><br>
 
-    @empty($users)
-        Variável users está vazia
-    @endempty
+    <?php $j = 1; ?>
+    @while($j <= 10)
+      {{ $j++ }}
+    @endwhile
 
+    <br><br><br><br>
 
 
 
