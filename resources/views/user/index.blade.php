@@ -17,8 +17,6 @@
         'title' => 'Usuários'
     ])
 
-    @foreach($users as $user)
-        @include('user.user', ['user' => $user])
-    @endforeach
+    @each('user.user', $users, 'user')
 </body>
 </html>
