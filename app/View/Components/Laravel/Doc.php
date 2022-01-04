@@ -6,13 +6,17 @@ use Illuminate\View\Component;
 
 class Doc extends Component
 {
+    public $title;
+    public $description;
     /**
      * Create a new component instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($title, $description)
     {
+        $this->title = $title;
+        $this->description = $description;
     }
 
     /**
@@ -23,5 +27,10 @@ class Doc extends Component
     public function render()
     {
         return view('components.laravel.doc');
+    }
+
+    public function getContentAlign()
+    {
+        return $this->attributes->get('content-align');
     }
 }
