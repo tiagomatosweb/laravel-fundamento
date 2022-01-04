@@ -5,6 +5,12 @@
 @section('title', 'Lista de usuários')
 
 @section('content')
+    <x-form.button
+        name="Salvar"
+        variant="success"
+        class="mb-5"
+    >
+    </x-form.button>
     <x-user.user-list
         :users="$users"
         card-class="warning"
