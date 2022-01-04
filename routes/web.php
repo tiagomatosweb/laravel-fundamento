@@ -6,7 +6,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $users = DB::table('users')
-        ->rightJoin('posts', 'users.id', '=', 'posts.user_id')
+        ->join('posts', function($join) {
+            $join->on('users.id', '=', 'posts.user_id')
+                ->where('posts.user_id', '>', 8);
+        })
         ->get();
     dd($users);
 
