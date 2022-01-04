@@ -9,4 +9,4 @@ Route::get('/', function() {
 
 Route::get('users', function() {
     dd('users');
-})->middleware('userAgent');
+});
