@@ -10,21 +10,12 @@
         http-equiv="X-UA-Compatible"
         content="ie=edge"
     >
-    @stack('css')
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
     <title>@yield('title', 'Laravel App')</title>
 </head>
 <body>
-    @section('sidebar')
-        <ul>
-            <li>Menu principal 1</li>
-            <li>Menu principal 2</li>
-            <li>Menu principal 3</li>
-        </ul>
-    @show
-
-    <br><br>
-
-    @yield('content')
-    @stack('scripts')
+    <div class="container mt-5">
+        @yield('content')
+    </div>
 </body>
 </html>
