@@ -7,6 +7,16 @@ Route::get('/', function() {
     return view('welcome');
 });
 
-Route::get('users', function() {
-    dd('users');
+Route::middleware('userAgent')->group(function() {
+    Route::get('users', function() {
+        dd('users');
+    });
+
+    Route::get('posts', function() {
+        dd('posts');
+    });
+
+    Route::get('services', function() {
+        dd('services');
+    })->withoutMiddleware('userAgent');
 });
