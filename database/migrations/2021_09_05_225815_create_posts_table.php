@@ -16,7 +16,18 @@ class CreatePostsTable extends Migration
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->text('body');
+            $table->text('body')->nullable();
+            $table->boolean('is_active');
+            $table->decimal('amount')->nullable();
+            $table->float('amount_2')->nullable();
+            $table->double('amount_3')->nullable();
+            $table->date('published_at')->nullable();
+            $table->integer('views');
+            $table->timestamp('published_at_timestamp');
+            $table->foreignId('user_id')
+                ->constrained()
+                ->onDelete('CASCADE')
+                ->onUpdate('CASCADE');
             $table->timestamps();
         });
     }
