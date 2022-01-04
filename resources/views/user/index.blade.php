@@ -13,11 +13,9 @@
     <title>User</title>
 </head>
 <body>
-    @include('user.heading')
-    {{--    @includeIf('user.heading')--}}
-    {{--    @includeWhen(true, 'user.heading')--}}
-    {{--    @includeUnless(false, 'user.heading')--}}
-    {{--    @includeFirst(['user.heading2', 'user.heading'])--}}
+    @include('heading', [
+        'title' => 'Usuários'
+    ])
 
     @foreach($users as $user)
         {{ $user->id }} - {{ $user->name }} ({{ $user->email }}) <br>
