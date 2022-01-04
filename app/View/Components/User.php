@@ -6,6 +6,7 @@ use Illuminate\View\Component;
 
 class User extends Component
 {
+    public $users;
     /**
      * Create a new component instance.
      *
@@ -13,7 +14,7 @@ class User extends Component
      */
     public function __construct()
     {
-        //
+        $this->users = \App\Models\User::all();
     }
 
     /**
