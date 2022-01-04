@@ -13,6 +13,10 @@
     <title>User</title>
 </head>
 <body>
+    @php
+        $count = count($users);
+    @endphp
+
     @include('heading', [
         'title' => 'Usuários'
     ])
