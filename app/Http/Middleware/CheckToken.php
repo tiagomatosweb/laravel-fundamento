@@ -14,12 +14,13 @@ class CheckToken
      * @param  \Closure  $next
      * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next, $role)
     {
-        dd('checktoken');
-        // if ($request->input('token') !== 'abc') {
-        //     return redirect('/');
-        // }
+        if ($role === 'admin') {
+            dd('checkToken para admin');
+        } else if ($role === 'editor') {
+            dd('checkToken para editor');
+        }
 
         return $next($request);
     }

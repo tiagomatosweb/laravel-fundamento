@@ -43,11 +43,6 @@ class Kernel extends HttpKernel
             'throttle:api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],
-
-        'myApp' => [
-            \App\Http\Middleware\CheckToken::class,
-            \App\Http\Middleware\UserAgent::class,
-        ],
     ];
 
     /**
@@ -58,6 +53,7 @@ class Kernel extends HttpKernel
      * @var array
      */
     protected $routeMiddleware = [
+        'checkToken' => \App\Http\Middleware\CheckToken::class,
         'auth' => \App\Http\Middleware\Authenticate::class,
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
         'cache.headers' => \Illuminate\Http\Middleware\SetCacheHeaders::class,
@@ -68,21 +64,4 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
     ];
-
-    public $middlewarePriority = [
-        \App\Http\Middleware\UserAgent::class,
-        \App\Http\Middleware\CheckToken::class,
-    ];
-
-
-
-
-
-
-
-
-
-
-
-
 }
