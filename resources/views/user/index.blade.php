@@ -13,30 +13,14 @@
     <title>User</title>
 </head>
 <body>
-    <h1>Usuários</h1>
-    {{ count($users) }} <br>
+    @include('user.heading')
+    {{--    @includeIf('user.heading')--}}
+    {{--    @includeWhen(true, 'user.heading')--}}
+    {{--    @includeUnless(false, 'user.heading')--}}
+    {{--    @includeFirst(['user.heading2', 'user.heading'])--}}
 
-    @switch(count($users))
-        @case(1)
-            Eu tenho 1 usuário
-            @break
-        @case(5)
-            Eu tenho 5 usuários
-            @break
-        @case(10)
-            Eu tenho 10 usuários
-            @break
-        @default
-            Eu não tenho usuários
-    @endswitch
+    @foreach($users as $user)
+        {{ $user->id }} - {{ $user->name }} ({{ $user->email }}) <br>
+    @endforeach
 </body>
 </html>
-
-
-
-
-
-
-
-
-
