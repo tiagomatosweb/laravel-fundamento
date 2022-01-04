@@ -17,6 +17,6 @@
     @foreach($users as $user)
         {{ $user->name }} <br>
     @endforeach
-    {{ $users->links() }}
+    {{ $users->onEachSide(3)->links() }}
 </body>
 </html>

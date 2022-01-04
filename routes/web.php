@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $users = DB::table('users')
-        ->paginate(1);
+        ->paginate(2);
 
     return view('users', [
         'users' => $users,
