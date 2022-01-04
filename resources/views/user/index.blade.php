@@ -17,15 +17,9 @@
     {{ count($users) }} <br>
 
     @foreach($users as $user)
-        @if($user->id === 2)
-            @continue
-        @endif
+        {{ $loop->depth }}
 
         {{ $user->id }} - {{ $user->name }} ({{ $user->email }}) <br>
-
-        @if($user->id === 5)
-            @break
-        @endif
     @endforeach
 
 
