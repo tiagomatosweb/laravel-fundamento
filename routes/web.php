@@ -5,21 +5,15 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', function () {
-    // $users = DB::table('users')
-    //     ->limit(2)
-    //     ->get();
-    // dd($users);
-
-    // $users = DB::table('users')
-    //     ->orderByDesc('name')
-    //     ->limit(2)
-    //     ->get();
-    // dd($users);
 
     $users = DB::table('users')
-        ->offset(1)
-        ->limit(2)
+        // ->where('name', 'like', 'Dr.%')
+        ->where([
+            ['name', 'like', 'Dr.%'],
+            ['id', 1],
+        ])
         ->get();
     dd($users);
+
     return view('welcome');
 });
