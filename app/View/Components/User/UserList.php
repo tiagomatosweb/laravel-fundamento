@@ -2,7 +2,6 @@
 
 namespace App\View\Components\User;
 
-use App\Models\User;
 use Illuminate\View\Component;
 
 class UserList extends Component
@@ -14,9 +13,9 @@ class UserList extends Component
      *
      * @return void
      */
-    public function __construct($type = 'lista')
+    public function __construct($users = null, $type = 'lista')
     {
-        $this->users = User::all();
+        $this->users = $users;
         $this->type = $type;
     }
 

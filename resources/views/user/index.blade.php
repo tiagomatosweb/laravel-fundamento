@@ -6,6 +6,7 @@
 
 @section('content')
     <x-user.user-list
-        type="card"
+        :users="$users"
+        type="lista"
     ></x-user.user-list>
 @endsection
