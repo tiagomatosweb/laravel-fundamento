@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -11,9 +12,9 @@ class UserController extends Controller
         dd('x');
     }
 
-    public function show(Request $request, $id)
+    public function show(Request $request, User $user)
     {
-        dd($request->query('firstname'), $id);
-        // dd('show', $id);
+        return $user;
+        dd($user);
     }
 }
