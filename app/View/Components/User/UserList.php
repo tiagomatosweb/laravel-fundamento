@@ -9,9 +9,6 @@ class UserList extends Component
     public $users;
     public $type;
     public $cardClass;
-    public $curso = 'LaraVue';
-
-    public $except = ['curso'];
     /**
      * Create a new component instance.
      *

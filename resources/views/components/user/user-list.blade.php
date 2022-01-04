@@ -1,7 +1,6 @@
-<div>
-    <h1>Lista de usuários</h1>
-    {{ $curso }}
 
+<div {{ $attributes }}>
+    <h1>Lista de usuários</h1>
     @if($type === 'lista')
         <ul class="list-group">
             @foreach($users as $user)
