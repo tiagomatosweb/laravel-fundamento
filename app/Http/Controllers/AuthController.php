@@ -10,4 +10,13 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required'
+        ]);
+        dd($validated);
+    }
 }
