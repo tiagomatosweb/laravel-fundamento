@@ -1,8 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 
-Route::get('/user/{user}', function(\App\Models\User $user) {
-    dd($user);
+Route::get('/', function() {
+    return view('welcome');
 });
 
+Route::get('users', function() {
+    dd('users');
+})->middleware('userAgent');
