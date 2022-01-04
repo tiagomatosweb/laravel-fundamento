@@ -35,11 +35,6 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Route::resourceVerbs([
-            'create' => 'criar',
-            'edit' => 'editar',
-        ]);
-
         $this->configureRateLimiting();
 
         $this->routes(function () {
