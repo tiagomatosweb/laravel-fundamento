@@ -3,7 +3,7 @@
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// users/{user}/comments
-// users/{user}/comments/{comment}
-// comments/{comment}
-Route::resource('users.comments', UserController::class)->shallow();
+Route::resource('users', UserController::class)->names([
+    'create' => 'usuario.criar',
+    'update' => 'usuario.atualizar',
+]);
