@@ -5,17 +5,14 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', function () {
-    // $users = DB::table('users')->get();
-    // dd($users);
-
-    // $user = DB::table('users')->find(5);
+    // $user = DB::table('users')
+    //     ->where('email', 'sophia11@example.org')
+    //     ->exists();
     // dd($user);
 
-    // $user = DB::table('users')->first();
-    // dd($user);
-
-    $user = DB::table('users')->where('email', 'belle.ortiz@example.net')->first();
-    dd($user->email);
-
+    $user = DB::table('users')
+        ->where('email', 'askdjhaslkjd@example.org')
+        ->doesntExist();
+    dd($user);
     return view('welcome');
 });
