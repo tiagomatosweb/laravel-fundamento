@@ -17,13 +17,36 @@
             @endif
 
             <div class="form-floating">
-                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" name="email">
+                <input
+                    type="email"
+                    class="form-control @error('email') is-invalid @enderror"
+                    id="floatingInput"
+                    placeholder="name@example.com"
+                    name="email"
+                >
                 <label for="floatingInput">Email address</label>
             </div>
+
+            @error('email')
+                <div class="text-danger">
+                    {{ $message }}
+                </div>
+            @enderror
             <div class="form-floating">
-                <input type="password" class="form-control" id="floatingPassword" placeholder="Password" name="password">
+                <input
+                    type="password"
+                    class="form-control @error('password') is-invalid @enderror"
+                    id="floatingPassword"
+                    placeholder="Password"
+                    name="password"
+                >
                 <label for="floatingPassword">Password</label>
             </div>
+            @error('password')
+                <div class="text-danger">
+                    {{ $message }}
+                </div>
+            @enderror
 
             <div class="checkbox mb-3">
                 <label>
