@@ -1,3 +1,5 @@
+@extends('errors::layout')
 
-<h1>Página não encontrada!</h1>
-{{ $exception->getMessage() }}
+@section('title', __('Not Found'))
+@section('code', '404')
+@section('message', __('Not Found'))
