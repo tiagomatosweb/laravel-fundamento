@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PostController;
 
-Route::resource('users', UserController::class)->names([
-    'create' => 'usuario.criar',
-    'update' => 'usuario.atualizar',
+Route::resource('posts.comments', PostController::class)->parameters([
+    'posts' => 'admin_post',
+    'comments' => 'admin_comment',
 ]);
