@@ -1,7 +1,5 @@
 <?php
 
-use App\Exceptions\InvalidOrderException;
-use App\Exceptions\InvalidProductException;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,9 +14,5 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    // Lógica
-    // throw new InvalidOrderException();
-    throw new InvalidProductException();
-
     return view('welcome');
 });
