@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Car;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Eloquent\Factories\Sequence;
@@ -17,11 +18,12 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        // User::factory(10)->unverified()->create();
-        User::factory(10)->state(new Sequence(function() {
-            return [
-                'password' => Str::random(6)
-            ];
-        }))->create();
+        // User::factory(10)
+        //     ->has(Car::factory(5), 'automoveis')
+        //     ->create();
+
+        User::factory(10)
+            ->hasCars(5)
+            ->create();
     }
 }
