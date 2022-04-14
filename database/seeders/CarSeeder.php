@@ -15,6 +15,8 @@ class CarSeeder extends Seeder
      */
     public function run()
     {
-        Car::factory(5)->create();
+        Car::factory()->count(5)->create();
+        Car::factory()->available()->create();
+        Car::factory()->unavailable()->create();
     }
 }

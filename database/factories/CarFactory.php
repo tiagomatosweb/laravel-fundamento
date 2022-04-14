@@ -17,11 +17,30 @@ class CarFactory extends Factory
     public function definition()
     {
         return [
+            'availability' => $this->faker->boolean,
             'seller_name' => $this->faker->name,
             'seller_email' => $this->faker->email,
             'make' => $this->faker->randomElement(['Ford', 'Audi', 'BMW']),
             'model' => $this->faker->randomElement(['Escort', 'A1', 'M3']),
             'year' => $this->faker->randomDigit(),
         ];
+    }
+
+    public function unavailable()
+    {
+        return $this->state(function() {
+            return [
+                'availability' => false,
+            ];
+        });
+    }
+
+    public function available()
+    {
+        return $this->state(function() {
+            return [
+                'availability' => true,
+            ];
+        });
     }
 }

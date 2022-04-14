@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('cars', function (Blueprint $table) {
             $table->id();
+            $table->boolean('availability')->default(false);
             $table->string('seller_name');
             $table->string('seller_email');
             $table->string('make');

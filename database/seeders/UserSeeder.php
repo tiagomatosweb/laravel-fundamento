@@ -15,9 +15,6 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        User::factory(10)->create([
-            'email_verified_at' => '2020-10-10 17:00:00',
-            'password' => '123456'
-        ]);
+        User::factory(10)->unverified()->create();
     }
 }
