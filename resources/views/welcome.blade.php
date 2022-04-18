@@ -13,5 +13,11 @@
     <body class="antialiased">
         <h1 class="text-sm">Hello World</h1>
         <p class="text-5xl text-yellow-400">Hello world</p>
+
+        <div id="app">
+            @{{ count }}
+        </div>
+
+        <script src="/js/app.js"></script>
     </body>
 </html>
