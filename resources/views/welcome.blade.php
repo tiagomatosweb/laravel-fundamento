@@ -14,6 +14,10 @@
         <h1 class="text-sm">Hello World</h1>
         <p class="text-5xl text-yellow-400">Hello world</p>
 
+        <p>test</p>
+        <p>test2</p>
+        <p>test3</p>
+
         <div id="app">
             @{{ count }}
         </div>
