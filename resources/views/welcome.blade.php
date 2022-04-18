@@ -7,7 +7,7 @@
         <title>Laravel</title>
         <link
             rel="stylesheet"
-            href="/css/app.css"
+            href="{{ mix('/css/app.css') }}"
         >
     </head>
     <body class="antialiased">
@@ -18,6 +18,6 @@
             @{{ count }}
         </div>
 
-        <script src="/js/app.js"></script>
+        <script src="{{ mix('/js/app.js') }}"></script>
     </body>
 </html>
