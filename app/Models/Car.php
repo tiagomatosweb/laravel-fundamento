@@ -8,4 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Car extends Model
 {
     use HasFactory;
+
+    // protected $table = 'carros';
+    // protected $primaryKey = 'car_id';
+    // public $incrementing = false;
+    // protected $connection = 'mysql2';
+    // protected $fillable = ['name', 'make', 'model', 'year'];
+    // protected $guarded = ['id', 'name'];
+    // protected $attributes = [
+    //     'name' => 'A1',
+    //     'maintenance' => true,
+    // ];
 }

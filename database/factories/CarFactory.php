@@ -17,7 +17,10 @@ class CarFactory extends Factory
     public function definition()
     {
         return [
-            //
+            'name' => $this->faker->word,
+            'make' => $this->faker->word,
+            'model' => $this->faker->word,
+            'year' => $this->faker->word,
         ];
     }
 }
