@@ -19,4 +19,10 @@ class Car extends Model
     //     'name' => 'A1',
     //     'maintenance' => true,
     // ];
+
+    // public $timestamps = false;
+    // public const CREATED_AT = 'criado_em';
+    // public const UPDATED_AT = null;
+
+    // protected $dateFormat = 'Y-m-d';
 }

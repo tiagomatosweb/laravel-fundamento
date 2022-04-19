@@ -15,8 +15,6 @@ class CarSeeder extends Seeder
      */
     public function run()
     {
-        $car = new Car();
-        dd($car);
         Car::factory(10)->create();
     }
 }
