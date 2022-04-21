@@ -13,7 +13,7 @@ class Car extends Model
     // protected $primaryKey = 'car_id';
     // public $incrementing = false;
     // protected $connection = 'mysql2';
-    // protected $fillable = ['name', 'make', 'model', 'year'];
+    protected $fillable = ['name', 'make', 'model', 'year'];
     // protected $guarded = ['id', 'name'];
     // protected $attributes = [
     //     'name' => 'A1',
