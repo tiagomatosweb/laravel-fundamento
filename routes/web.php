@@ -15,10 +15,12 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $cars = Car::all();
-    $cars->each(function($car) {
-        echo $car->name;
-        echo "<br>";
+    Car::whereNotNull('name')
+        ->chunkById(2, function($cars) {
+        $cars->each(function($car) {
+            $car->year = '2050';
+            $car->save();
+        }, $column = 'id');
     });
     return view('welcome');
 });
