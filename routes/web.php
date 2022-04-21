@@ -23,8 +23,14 @@ Route::get('/', function () {
     //     }, $column = 'id');
     // });
 
-    Car::whereNotNull('name')
-        ->lazyById(2, $column = 'id')
-        ->each->update(['year' => '2070']);
+    // Car::whereNotNull('name')
+    //     ->lazyById(2, $column = 'id')
+    //     ->each->update(['year' => '2070']);
+    // 2
+
+    Car::whereNotNull('name')->cursor()
+        ->each->update(['year' => '2080']);
+
+
     return view('welcome');
 });
