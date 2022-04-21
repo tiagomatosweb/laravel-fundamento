@@ -15,11 +15,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $car = Car::find(3)->delete();
-
-
+    $cars = Car::all();
+    $cars->each(function($car) {
+        echo $car->name;
+        echo "<br>";
+    });
     return view('welcome');
-
-
-
 });
