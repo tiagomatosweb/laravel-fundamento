@@ -15,12 +15,16 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
+    // Car::whereNotNull('name')
+    //     ->chunkById(2, function($cars) {
+    //     $cars->each(function($car) {
+    //         $car->year = '2050';
+    //         $car->save();
+    //     }, $column = 'id');
+    // });
+
     Car::whereNotNull('name')
-        ->chunkById(2, function($cars) {
-        $cars->each(function($car) {
-            $car->year = '2050';
-            $car->save();
-        }, $column = 'id');
-    });
+        ->lazyById(2, $column = 'id')
+        ->each->update(['year' => '2070']);
     return view('welcome');
 });
