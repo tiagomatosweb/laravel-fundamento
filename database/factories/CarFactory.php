@@ -20,7 +20,7 @@ class CarFactory extends Factory
             'name' => $this->faker->word,
             'make' => $this->faker->word,
             'model' => $this->faker->word,
-            'year' => $this->faker->word,
+            'year' => $this->faker->year,
         ];
     }
 }
