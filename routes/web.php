@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Car;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,21 +15,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    // $data = [
-    //     'name' => 'Audi A1',
-    //     'make' => 'Audi',
-    //     'model' => 'A1',
-    //     'year' => '2022'
-    // ];
-    // \App\Models\Car::create($data);
-
-    $car = new \App\Models\Car();
-    $car->name = 'Audi A1';
-    $car->make = 'Audi';
-    $car->model = 'A1';
-    $car->year = '2022';
-    $car->save();
-    dd($car);
+    $cars = Car::whereIn('id', [1, 5, 10])->get();
+    dd($cars->toArray());
 
 
     return view('welcome');
