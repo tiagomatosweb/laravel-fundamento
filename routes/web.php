@@ -15,11 +15,25 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $car = Car::find(3)->delete();
+    // $car = Car::firstOrCreate(
+    //     ['name' => 'Test2'],
+    //     ['make' => 'BMW', 'model' => 'M3', 'year' =>  '2022']
+    // );
+
+    $car = Car::firstOrNew(
+        ['name' => 'Test3'],
+        ['make' => 'BMW', 'model' => 'M3', 'year' =>  '2022']
+    );
+
+    dd($car);
 
 
     return view('welcome');
-
-
-
 });
+
+
+
+
+
+
+
