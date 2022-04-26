@@ -15,17 +15,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $car = Car::find(2);
-    $car2 = $car->replicate();
-    $car2->save();
-    // Car::create([
-    //     'name' => $car->name,
-    //     'make' => $car->make,
-    //     'model' => $car->model,
-    //     'year' => $car->year,
-    // ]);
-
-    dd($car);
+    // $cars = Car::all();
+    $cars = Car::withoutGlobalScope('carOfTheYear')->get();
+    dd($cars->toArray());
 
     return view('welcome');
 });

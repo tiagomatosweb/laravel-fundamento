@@ -11,21 +11,13 @@ class Car extends Model
 {
     use HasFactory, SoftDeletes;
 
-    // protected $table = 'carros';
-    // protected $primaryKey = 'car_id';
-    // public $incrementing = false;
-    // protected $connection = 'mysql2';
     protected $fillable = ['name', 'make', 'model', 'year'];
-    // protected $guarded = ['id', 'name'];
-    // protected $attributes = [
-    //     'name' => 'A1',
-    //     'maintenance' => true,
-    // ];
 
-    // public $timestamps = false;
-    // public const CREATED_AT = 'criado_em';
-    // public const UPDATED_AT = null;
-
-    // protected $dateFormat = 'Y-m-d';
+    protected static function booted()
+    {
+        static::addGlobalScope('carOfTheYear', function (Builder $builder) {
+            $builder->where('year', '>=', '2000');
+        });
+    }
 
 }
