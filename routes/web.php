@@ -15,14 +15,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    // $car = Car::firstOrCreate(
-    //     ['name' => 'Test2'],
-    //     ['make' => 'BMW', 'model' => 'M3', 'year' =>  '2022']
-    // );
-
-    $car = Car::firstOrNew(
-        ['name' => 'Test3'],
-        ['make' => 'BMW', 'model' => 'M3', 'year' =>  '2022']
+    $car = Car::updateOrCreate(
+        ['name' => 'Test'],
+        ['name' => 'Test2', 'make' => 'BMW1', 'model' => 'M31', 'year' =>  '20221']
     );
 
     dd($car);
