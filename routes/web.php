@@ -15,14 +15,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $car = Car::updateOrCreate(
-        ['name' => 'Test'],
-        ['name' => 'Test2', 'make' => 'BMW1', 'model' => 'M31', 'year' =>  '20221']
-    );
-
+    $car = Car::find(1);
+    $car->forceDelete();
     dd($car);
-
-
     return view('welcome');
 });
 

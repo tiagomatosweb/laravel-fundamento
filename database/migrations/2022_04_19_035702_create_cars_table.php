@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('make')->nullable();
             $table->string('model')->nullable();
             $table->string('year')->nullable();
-            // $table->timestamp('created_at')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
