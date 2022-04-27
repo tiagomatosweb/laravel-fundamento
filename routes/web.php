@@ -15,6 +15,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
+    Car::create([
+        'name' => 'teste evento'
+    ]);
+
     // $cars = Car::all();
     $cars = Car::carOfTheYear()->get();
     dd($cars->toArray());

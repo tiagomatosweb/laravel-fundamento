@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Events\CarCreated;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -13,12 +14,20 @@ class Car extends Model
 
     protected $fillable = ['name', 'make', 'model', 'year'];
 
-    // protected static function booted()
-    // {
-    //     static::addGlobalScope('carOfTheYear', function (Builder $builder) {
-    //         $builder->where('year', '>=', '2000');
-    //     });
-    // }
+    // protected $dispatchesEvents = [
+    //     'created' => CarCreated::class,
+    // ];
+
+    protected static function booted()
+    {
+        // static::addGlobalScope('carOfTheYear', function (Builder $builder) {
+        //     $builder->where('year', '>=', '2000');
+        // });
+
+        static::created(function($car) {
+            dd($car);
+        });
+    }
 
     public function scopeCarOfTheYear($query, $year = null)
     {
