@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     // $cars = Car::all();
-    $cars = Car::withoutGlobalScope('carOfTheYear')->get();
+    $cars = Car::carOfTheYear()->get();
     dd($cars->toArray());
 
     return view('welcome');

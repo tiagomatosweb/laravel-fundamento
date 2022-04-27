@@ -13,11 +13,16 @@ class Car extends Model
 
     protected $fillable = ['name', 'make', 'model', 'year'];
 
-    protected static function booted()
+    // protected static function booted()
+    // {
+    //     static::addGlobalScope('carOfTheYear', function (Builder $builder) {
+    //         $builder->where('year', '>=', '2000');
+    //     });
+    // }
+
+    public function scopeCarOfTheYear($query, $year = null)
     {
-        static::addGlobalScope('carOfTheYear', function (Builder $builder) {
-            $builder->where('year', '>=', '2000');
-        });
+        return $query->where('year', $year ?? date('Y'));
     }
 
 }
