@@ -24,9 +24,9 @@ class Car extends Model
         //     $builder->where('year', '>=', '2000');
         // });
 
-        static::created(function($car) {
-            dd($car);
-        });
+        // static::created(function($car) {
+        //     dd($car);
+        // });
     }
 
     public function scopeCarOfTheYear($query, $year = null)
