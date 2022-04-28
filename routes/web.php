@@ -16,18 +16,18 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    // $car = Car::with('user')->find(2);
-    // dd($car->toarray());
-    $user = User::find(1);
+    $car = Car::find(2);
+    dd($car->user->toarray());
+    // $user = User::find(1);
     // $user->cars()->create([
     //     'name' => 'Meu novo carro!'
     // ]);
 
-    $user->cars()->saveMany([
-        new Car(['name' => 'Carro1']),
-        new Car(['name' => 'Carro2']),
-        new Car(['name' => 'Carro3']),
-    ]);
+    // $user->cars()->saveMany([
+    //     new Car(['name' => 'Carro1']),
+    //     new Car(['name' => 'Carro2']),
+    //     new Car(['name' => 'Carro3']),
+    // ]);
 
     // dd($user->cars->toArray());
     // dd($user->toArray());
