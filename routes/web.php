@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,5 +15,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
+    $user = User::find(1);
+    $user->car()->delete();
+    // dd($user->car, $user->toArray());
+
     return view('welcome');
 });
